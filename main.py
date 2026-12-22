@@ -19,6 +19,11 @@ def highest_mark(marks):
     return max(marks)
 
 
+def count_passed(marks, pass_mark=50):
+    """Return how many marks are at or above the pass mark."""
+    return len([mark for mark in marks if mark >= pass_mark])
+
+
 if __name__ == "__main__":
     marks = [78, 85, 91, 66]
     average = calculate_average(marks)
@@ -26,3 +31,4 @@ if __name__ == "__main__":
     print("Average:", average)
     print("Grade:", get_grade(average))
     print("Highest:", highest_mark(marks))
+    print("Passed:", count_passed(marks), "of", len(marks))
